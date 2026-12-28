@@ -19,13 +19,13 @@
 
 <br/>
 
-[Features](#-features) · [Match Score](#-match-score) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API Reference](#-api-reference) · [Project Structure](#-project-structure)
+[Features](#-features) · [Screenshots](#-screenshots) · [Workflow](#-workflow) · [Match Score](#-match-score) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API Reference](#-api-reference) · [Project Structure](#-project-structure)
 
 ---
 
 </div>
 
-<br/>
+![Candidates ranked by match score, with the resume evidence for each skill](docs/images/ranking.png)
 
 ## ✨ Features
 
@@ -39,6 +39,30 @@
 - **Optional AI report:** a written assessment from a local model through Ollama
 
 Everything except the AI report works without Ollama. Click **Try it with a sample role and 4 resumes** to see it working.
+
+---
+
+## 📸 Screenshots
+
+The people in these screenshots are fictional and come from the built-in sample.
+
+**Describe the role.** Skills are picked out of the job description and marked as must-have or nice-to-have.
+
+![Role screen with a job description and the detected skills](docs/images/role.png)
+
+**Compare skills.** Every candidate against every skill.
+
+![Table comparing four candidates across thirteen skills](docs/images/compare.png)
+
+**Prepare the interview.** Questions based on each candidate's gaps and strengths.
+
+![Suggested interview questions for one candidate](docs/images/questions.png)
+
+---
+
+## 🔁 Workflow
+
+![Workflow: the job description becomes a skill list, resumes become text, both are matched and scored, then reviewed and exported, with an optional AI report](docs/images/workflow.svg)
 
 ---
 
@@ -242,6 +266,7 @@ Writes the optional AI report. Send JSON with `resume_text`, `job_description`, 
 ```
 ├── README.md
 ├── requirements.txt                 # Python dependencies
+├── docs/images/                     # README screenshots and workflow
 ├── backend/
 │   ├── main.py                      # API routes and server start
 │   ├── config.py                    # Settings

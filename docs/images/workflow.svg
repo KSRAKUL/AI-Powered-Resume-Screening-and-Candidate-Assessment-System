@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 440" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">HireSense AI workflow</title>
+<desc id="d">A job description becomes a list of skills and resume PDFs become text. Both feed a match score, which leads to review, then a CSV export and an optional AI report.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f5b74"/></marker></defs>
+<rect width="1400" height="440" rx="20" fill="#e4f4f9"/>
+<rect x="30" y="40" width="220" height="120" rx="14" fill="#ffffff" stroke="#5b7a90" stroke-width="2"/>
+<text x="50" y="78" font-size="20" font-weight="700" fill="#08243f">1. Job description</text>
+<text x="50" y="107" font-size="16" fill="#08243f">Paste the role once</text>
+<rect x="310" y="40" width="220" height="120" rx="14" fill="#cbe3ff" stroke="#0b5bd3" stroke-width="2"/>
+<text x="330" y="78" font-size="20" font-weight="700" fill="#08243f">2. Find skills</text>
+<text x="330" y="107" font-size="16" fill="#08243f">Must-have or</text>
+<text x="330" y="130" font-size="16" fill="#08243f">nice-to-have</text>
+<rect x="30" y="240" width="220" height="120" rx="14" fill="#ffffff" stroke="#5b7a90" stroke-width="2"/>
+<text x="50" y="278" font-size="20" font-weight="700" fill="#08243f">3. Resume PDFs</text>
+<text x="50" y="307" font-size="16" fill="#08243f">Drop in as many</text>
+<text x="50" y="330" font-size="16" fill="#08243f">as you like</text>
+<rect x="310" y="240" width="220" height="120" rx="14" fill="#b5efdc" stroke="#04756a" stroke-width="2"/>
+<text x="330" y="278" font-size="20" font-weight="700" fill="#08243f">4. Read resumes</text>
+<text x="330" y="307" font-size="16" fill="#08243f">Text, contact details,</text>
+<text x="330" y="330" font-size="16" fill="#08243f">years of experience</text>
+<rect x="590" y="140" width="220" height="120" rx="14" fill="#cbe3ff" stroke="#0b5bd3" stroke-width="2"/>
+<text x="610" y="178" font-size="20" font-weight="700" fill="#08243f">5. Match and score</text>
+<text x="610" y="207" font-size="16" fill="#08243f">Weighted percentage</text>
+<text x="610" y="230" font-size="16" fill="#08243f">with evidence</text>
+<rect x="870" y="140" width="220" height="120" rx="14" fill="#cbe3ff" stroke="#0b5bd3" stroke-width="2"/>
+<text x="890" y="178" font-size="20" font-weight="700" fill="#08243f">6. Review</text>
+<text x="890" y="207" font-size="16" fill="#08243f">Rank, compare, take</text>
+<text x="890" y="230" font-size="16" fill="#08243f">notes, shortlist</text>
+<rect x="1150" y="40" width="220" height="120" rx="14" fill="#cbe3ff" stroke="#0b5bd3" stroke-width="2"/>
+<text x="1170" y="78" font-size="20" font-weight="700" fill="#08243f">7. Export CSV</text>
+<text x="1170" y="107" font-size="16" fill="#08243f">Ranking, decisions</text>
+<text x="1170" y="130" font-size="16" fill="#08243f">and notes</text>
+<rect x="1150" y="240" width="220" height="120" rx="14" fill="#ffe9bf" stroke="#b06a00" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1170" y="278" font-size="20" font-weight="700" fill="#08243f">AI report</text>
+<text x="1170" y="307" font-size="16" fill="#08243f">Written by a local</text>
+<text x="1170" y="330" font-size="16" fill="#08243f">Ollama model</text>
+<path d="M250 100H306" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M250 300H306" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M530 100H560V180H586" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M530 300H560V220H586" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M810 200H866" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1090 180H1120V100H1146" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1090 220H1120V300H1146" fill="none" stroke="#3f5b74" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="30" y="394" width="20" height="20" rx="5" fill="#ffffff" stroke="#5b7a90" stroke-width="2"/><text x="60" y="410" font-size="16" fill="#08243f">You provide</text>
+<rect x="180" y="394" width="20" height="20" rx="5" fill="#cbe3ff" stroke="#0b5bd3" stroke-width="2"/><text x="210" y="410" font-size="16" fill="#08243f">Runs in the browser</text>
+<rect x="395" y="394" width="20" height="20" rx="5" fill="#b5efdc" stroke="#04756a" stroke-width="2"/><text x="425" y="410" font-size="16" fill="#08243f">FastAPI backend</text>
+<rect x="580" y="394" width="20" height="20" rx="5" fill="#ffe9bf" stroke="#b06a00" stroke-width="2" stroke-dasharray="4 3"/><text x="610" y="410" font-size="16" fill="#08243f">Optional</text>
+</svg>
