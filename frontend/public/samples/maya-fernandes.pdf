@@ -1,0 +1,39 @@
+%PDF-1.4
+1 0 obj<</Type/Catalog/Pages 2 0 R>> endobj
+2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</R 5 0 R/B 6 0 R>>>>>> endobj
+4 0 obj<</Length 1286>>stream
+BT /B 20 Tf 56 762 Td (Maya Fernandes) Tj ET
+BT /R 12 Tf 56 742 Td (Senior Backend Engineer) Tj ET
+BT /R 9 Tf 56 728 Td (maya.fernandes@example.com | +1 555 010 0142 | Lisbon) Tj ET
+BT /B 13 Tf 56 707 Td (Summary) Tj ET
+BT /R 10 Tf 56 692 Td (Backend engineer with 7 years of experience building payment and order systems.) Tj ET
+BT /B 13 Tf 56 671 Td (Skills) Tj ET
+BT /R 10 Tf 56 656 Td (Python, FastAPI, Django, PostgreSQL, Redis, Docker, Kubernetes, AWS, Git, CI/CD, Kafka) Tj ET
+BT /B 13 Tf 56 635 Td (Experience) Tj ET
+BT /B 11 Tf 56 616 Td (Senior Backend Engineer, Northwind Pay \(2021 - 2026\)) Tj ET
+BT /R 10 Tf 56 601 Td (- Moved a Django monolith to FastAPI microservices on Kubernetes, handling 4,000 requests a second) Tj ET
+BT /R 10 Tf 56 586 Td (- Cut PostgreSQL query time by 60% with new indexes and Redis caching) Tj ET
+BT /R 10 Tf 56 571 Td (- Set up GitHub Actions pipelines that deploy to AWS several times a day) Tj ET
+BT /B 11 Tf 56 552 Td (Backend Engineer, Parcelio \(2018 - 2021\)) Tj ET
+BT /R 10 Tf 56 537 Td (- Built REST APIs in Python for shipment tracking) Tj ET
+BT /R 10 Tf 56 522 Td (- Wrote Pytest suites and introduced code review) Tj ET
+BT /B 13 Tf 56 501 Td (Education) Tj ET
+BT /R 10 Tf 56 486 Td (BSc Computer Science, University of Porto) Tj ET
+
+endstream endobj
+5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>> endobj
+6 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000053 00000 n 
+0000000103 00000 n 
+0000000221 00000 n 
+0000001555 00000 n 
+0000001617 00000 n 
+trailer<</Size 7/Root 1 0 R>>
+startxref
+1684
+%%EOF

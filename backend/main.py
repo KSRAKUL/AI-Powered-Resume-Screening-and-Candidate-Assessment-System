@@ -1,161 +1,98 @@
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-import shutil
-import os
-import requests
-import uvicorn
-import re
+"""HireSense AI API. Run with: python main.py"""
 
-# Import local utilities
-from utils.extract_text import extract_text
-from utils.preprocess import preprocess
-from utils.skill_extractor import load_skills, extract_skills
-from utils.resume_summary import generate_summary
+import io
+
+import uvicorn
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+
+import config
+from schemas import AssessmentRequest, AssessmentResponse, HealthResponse, ResumeResponse, Skill
+from services.assessment import ModelUnavailableError, assess, model_status
+from services.pdf import UnreadablePdfError, extract_text
+from services.profile import read_profile
+from services.skills import load_skills
 
 app = FastAPI(
-    title="AI Resume Screener API",
-    description="FastAPI backend for Next.js interface",
-    version="1.0.0"
+    title="HireSense AI API",
+    description="Resume screening against a job description",
+    version="2.0.0",
 )
 
-# Enable CORS for local Next.js frontend
+# Any local port, because Next.js moves to 3001 when 3000 is taken.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Adjust this to ["http://localhost:3000"] in production
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
-@app.get("/api/health")
-def health_check():
-    # Check if Ollama is running
-    ollama_online = False
-    try:
-        response = requests.get("http://localhost:11434/api/tags", timeout=2)
-        if response.status_code == 200:
-            ollama_online = True
-    except Exception:
-        pass
-    return {"status": "ok", "ollama_online": ollama_online}
+# Plain "def" endpoints run in worker threads, so slow work does not block other requests.
 
-@app.post("/api/analyze")
-async def analyze_resume(
-    resume: UploadFile = File(...),
-    job_description: str = Form(...)
-):
-    if not resume.filename.lower().endswith('.pdf'):
-        raise HTTPException(status_code=400, detail="Only PDF files are supported.")
-    
-    # Save the file temporarily
-    temp_dir = "uploads"
-    os.makedirs(temp_dir, exist_ok=True)
-    file_path = os.path.join(temp_dir, resume.filename)
-    
+
+@app.get("/api/health", response_model=HealthResponse)
+def health_check():
+    online, ready = model_status()
+    return HealthResponse(
+        status="ok", ollama_online=online, model_ready=ready, model=config.OLLAMA_MODEL
+    )
+
+
+@app.get("/api/skills", response_model=list[Skill])
+def list_skills():
+    # Read on each request, so edits to the file show up on the next page load.
+    skills = load_skills(config.SKILLS_FILE)
+    return [Skill(name=name, spellings=spellings) for name, spellings in skills.items()]
+
+
+@app.post("/api/resumes", response_model=ResumeResponse)
+def read_resume(resume: UploadFile = File(...)):
+    """Extract the text and contact details. The PDF is never written to disk by the app."""
+    filename = resume.filename or ""
+    if not filename.lower().endswith(".pdf"):
+        raise HTTPException(400, "Only PDF files are supported.")
+
+    limit = config.MAX_UPLOAD_MB * 1024 * 1024
+    content = resume.file.read(limit + 1)
+    if len(content) > limit:
+        raise HTTPException(413, f"The PDF is larger than {config.MAX_UPLOAD_MB} MB.")
+
     try:
-        # Save uploaded PDF to temp folder
-        with open(file_path, "wb") as buffer:
-            shutil.copyfileobj(resume.file, buffer)
-            
-        # 1. Extract Text
-        resume_text = extract_text(file_path)
-        if not resume_text.strip():
-            raise HTTPException(
-                status_code=400, 
-                detail="Could not extract text from the uploaded PDF. Ensure it is not scanned or empty."
-            )
-            
-        # 2. Preprocess Text
-        resume_clean = preprocess(resume_text)
-        jd_clean = preprocess(job_description)
-        
-        # 3. Extract Skills
-        skills_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "skills.txt")
-        skills = load_skills(skills_path)
-        resume_skills = extract_skills(resume_clean, skills)
-        jd_skills = extract_skills(jd_clean, skills)
-        
-        missing_skills = sorted(list(set(jd_skills) - set(resume_skills)))
-        
-        # 4. Generate AI Summary (with safety fallback for offline Ollama)
-        score = 5.0
-        category = "Core Skills Match (Trainable)"
-        try:
-            ai_analysis = generate_summary(
-                resume_text=resume_text,
-                job_description=job_description,
-                resume_skills=resume_skills,
-                missing_skills=missing_skills
-            )
-            
-            # Extract candidate score from AI analysis output (e.g. "8.5/10")
-            match = re.search(r'## Candidate Score\s*[\r\n]*\s*(\d+(?:\.\d+)?)/10', ai_analysis)
-            if not match:
-                match = re.search(r'(\d+(?:\.\d+)?)/10', ai_analysis)
-            if match:
-                try:
-                    score = float(match.group(1))
-                except Exception:
-                    pass
-                    
-            # Extract fit classification category from AI analysis output
-            cat_match = re.search(r'## Fit Classification\s*[\r\n]*\s*(.*?)(?=\n\n|\n##|$)', ai_analysis, re.DOTALL)
-            if cat_match:
-                raw_cat = cat_match.group(1).strip().replace("*", "").replace("-", "").strip()
-                found = False
-                for std_cat in [
-                    "Not Aligned", 
-                    "Needs Heavy Training", 
-                    "Core Skills Match (Trainable)", 
-                    "Strong Fit (Plug-and-Play)", 
-                    "Outstanding Expert"
-                ]:
-                    if std_cat.lower() in raw_cat.lower():
-                        category = std_cat
-                        found = True
-                        break
-                if not found and raw_cat:
-                    category = raw_cat[:50]
-        except Exception as e:
-            # Fallback category based on matching skills
-            if not resume_skills:
-                category = "Not Aligned"
-            elif not missing_skills:
-                category = "Strong Fit (Plug-and-Play)"
-            else:
-                category = "Core Skills Match (Trainable)"
-                
-            ai_analysis = (
-                "## AI Candidate Assessment\n\n"
-                "> ⚠️ **Ollama Server Offline**: Could not generate professional AI assessment. "
-                "Please make sure your Ollama application is running locally at `http://localhost:11434` "
-                "with the model `qwen2.5:3b` loaded.\n\n"
-                f"### Fallback Assessment Summary\n"
-                f"- **Identified Resume Skills**: {', '.join(resume_skills) if resume_skills else 'None found'}\n"
-                f"- **Missing Core Skills**: {', '.join(missing_skills) if missing_skills else 'None missing'}\n\n"
-                "**Hiring Note**: Please verify missing skills during the initial phone screening."
-            )
-        
-        return {
-            "success": True,
-            "filename": resume.filename,
-            "score": score,
-            "category": category,
-            "resume_skills": resume_skills,
-            "missing_skills": missing_skills,
-            "ai_analysis": ai_analysis,
-            "resume_text": resume_text
-        }
-        
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-    finally:
-        # Clean up temp file
-        if os.path.exists(file_path):
-            try:
-                os.remove(file_path)
-            except Exception:
-                pass
+        text = extract_text(io.BytesIO(content))
+    except UnreadablePdfError as exc:
+        raise HTTPException(
+            400, "This PDF could not be opened. It may be damaged or password-protected."
+        ) from exc
+    if not text:
+        raise HTTPException(
+            400, "No text was found in this PDF. Scanned images are not supported."
+        )
+
+    profile = read_profile(text, filename)
+    return ResumeResponse(
+        filename=filename,
+        name=profile.name,
+        email=profile.email,
+        phone=profile.phone,
+        years=profile.years,
+        text=text,
+    )
+
+
+@app.post("/api/assess", response_model=AssessmentResponse)
+def assess_candidate(request: AssessmentRequest):
+    """Write an AI report. Needs Ollama and the configured model."""
+    try:
+        result = assess(
+            request.resume_text,
+            request.job_description,
+            request.matched_skills,
+            request.missing_skills,
+        )
+    except ModelUnavailableError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return AssessmentResponse(score=result.score, category=result.category, report=result.report)
+
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("main:app", host=config.HOST, port=config.PORT, reload=True)

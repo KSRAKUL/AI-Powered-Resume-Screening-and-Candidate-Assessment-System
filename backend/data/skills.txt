@@ -1,27 +1,141 @@
+# One skill per line. Alternative spellings follow a "|".
+# Avoid names that are also everyday words (use "Golang", not "Go").
+
+# Languages
 Python
 Java
-C++
-SQL
+JavaScript
+TypeScript
+C++ | CPP
+C# | C Sharp
+Golang
+Rust
+Kotlin
+Swift
+PHP
+Ruby
+Scala
+R Programming | RStudio
+MATLAB
+SQL | MySQL | PostgreSQL | T-SQL
+Bash | Shell scripting
+
+# Web and mobile
+HTML | HTML5
+CSS | CSS3
+Tailwind CSS | TailwindCSS
+React | ReactJS | React.js
+Next.js | NextJS
+Angular | AngularJS
+Vue | Vue.js | VueJS
+NodeJS | Node.js
+Express.js | ExpressJS
+Django
+Flask
+FastAPI
+Spring Boot
+.NET | ASP.NET
+Laravel
+Ruby on Rails
+React Native
+Flutter
+Android
+iOS
+GraphQL
+REST APIs | REST API | RESTful | REST services
+Microservices
+
+# Data and AI
 Machine Learning
 Deep Learning
+NLP | Natural Language Processing
+Computer Vision
+Generative AI | GenAI | LLM | LLMs
 TensorFlow
 PyTorch
+Keras
+Scikit-learn | sklearn
 Pandas
 NumPy
-Scikit-learn
-Docker
-Kubernetes
-AWS
-Azure
-Git
-GitHub
-HTML
-CSS
-JavaScript
-React
-NodeJS
-Flask
-Django
+Apache Spark | PySpark
+Hadoop
+Kafka
+Airflow
+Snowflake
+Databricks
+Data Analysis | Data Analytics
+Statistics
 Power BI
 Tableau
+Looker
+Microsoft Excel | MS Excel | Advanced Excel
+
+# Databases
+PostgreSQL | Postgres
+MySQL
+MongoDB
+Redis
+Elasticsearch
+Oracle Database | Oracle DB | PL/SQL
+Firebase
+
+# Cloud and operations
+AWS | Amazon Web Services
+Azure
+Google Cloud | GCP
+Docker
+Kubernetes | K8s
+Terraform
+Ansible
+Jenkins
+CI/CD | GitHub Actions | GitLab CI
 Linux
+Git
+GitHub
+GitLab
+Nginx
+Prometheus
+Grafana
+
+# Quality and security
+Selenium
+Cypress
+Jest
+Pytest
+Unit Testing | Unit tests
+Test Automation | Automated testing
+Penetration Testing
+Cybersecurity | Information Security
+OAuth
+
+# Design
+Figma
+Adobe Photoshop | Photoshop
+Adobe Illustrator
+UX Design | UX/UI | UI/UX
+User Research
+Wireframing | Wireframes
+
+# Business
+Agile
+Scrum
+Jira
+Project Management
+Product Management
+Stakeholder Management
+Business Analysis
+Salesforce
+HubSpot
+CRM
+SAP
+SEO
+Google Analytics
+Digital Marketing
+Content Marketing
+Accounting
+Financial Modeling | Financial Modelling
+Budgeting
+Recruitment | Talent Acquisition
+Payroll
+Customer Service | Customer Support
+Technical Writing
