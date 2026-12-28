@@ -11,7 +11,7 @@
 </p>
 
 <!-- Title -->
-# 🧠 HireSense AI
+# HireSense AI
 
 ### AI-Powered Resume Screening & Candidate Assessment System
 
@@ -19,7 +19,7 @@
 
 <br/>
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Workflow](#-workflow) · [Match Score](#-match-score) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API Reference](#-api-reference) · [Project Structure](#-project-structure)
+[Features](#features) · [Screenshots](#screenshots) · [Workflow](#workflow) · [Match Score](#match-score) · [Architecture](#architecture) · [Getting Started](#getting-started) · [API Reference](#api-reference) · [Project Structure](#project-structure)
 
 ---
 
@@ -27,7 +27,7 @@
 
 ![Candidates ranked by match score, with the resume evidence for each skill](docs/images/ranking.png)
 
-## ✨ Features
+## Features
 
 - **Batch upload:** drop in many PDF resumes at once and see them ranked as they are read
 - **Skill detection:** required and nice-to-have skills are picked out of the job description, and you can change them or add your own
@@ -42,7 +42,7 @@ Everything except the AI report works without Ollama. Click **Try it with a samp
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 The people in these screenshots are fictional and come from the built-in sample.
 
@@ -60,13 +60,13 @@ The people in these screenshots are fictional and come from the built-in sample.
 
 ---
 
-## 🔁 Workflow
+## Workflow
 
 ![Workflow: the job description becomes a skill list, resumes become text, both are matched and scored, then reviewed and exported, with an optional AI report](docs/images/workflow.svg)
 
 ---
 
-## 🎯 Match Score
+## Match Score
 
 The score is the share of the role's skills found in the resume, where a must-have counts three times as much as a nice-to-have. It shows what the resume mentions, not how good the person is at it. Use it to decide who to read first.
 
@@ -74,7 +74,7 @@ Alternatives such as "FastAPI or Django" are listed as two separate skills. Remo
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ```
 Browser: Next.js 16, React 19, Tailwind CSS 4      http://localhost:3000
@@ -94,7 +94,7 @@ Skill matching runs in the browser, so scores update at once when you change the
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 ### Frontend
 
@@ -125,7 +125,7 @@ Skill matching runs in the browser, so scores update at once when you change the
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -190,7 +190,7 @@ npm run dev
 
 > The UI will be available at **http://localhost:3000**
 
-### Step 5 — Start Screening 🎉
+### Step 5 — Start Screening
 
 Open **[http://localhost:3000](http://localhost:3000)**, paste a job description, click **Continue to resumes**, and add your PDFs.
 
@@ -218,7 +218,7 @@ npm run build
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 ### `GET /api/health`
 
@@ -261,7 +261,7 @@ Writes the optional AI report. Send JSON with `resume_text`, `job_description`, 
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 ├── README.md
@@ -297,7 +297,7 @@ Writes the optional AI report. Send JSON with `resume_text`, `job_description`, 
 
 ---
 
-## 🔄 Skills Dictionary
+## Skills Dictionary
 
 Skills are detected from `backend/data/skills.txt`. Add one per line, with other spellings after a `|`, and reload the page:
 
@@ -309,23 +309,23 @@ Matching uses whole words, so "Java" is not found inside "JavaScript". Skills th
 
 ---
 
-## 🎨 Design
+## Design
 
 The theme colors are defined once, in `frontend/src/app/globals.css`. Change them there to restyle the whole app.
 
 ---
 
-## 🛡️ Privacy & Security
+## Privacy & Security
 
 | | |
 |---|---|
-| 🔒 **100% Local** | All AI inference runs on your machine. No resume data ever leaves your network. |
-| 🗂️ **Saved in Your Browser** | Resume text, decisions and notes are kept in this browser's storage. **New role** clears them. PDFs are not saved. |
-| 🚫 **Zero Telemetry** | No external API calls. No analytics. No tracking. No cloud dependencies. |
+| **100% Local** | All AI inference runs on your machine. No resume data ever leaves your network. |
+| **Saved in Your Browser** | Resume text, decisions and notes are kept in this browser's storage. **New role** clears them. PDFs are not saved. |
+| **Zero Telemetry** | No external API calls. No analytics. No tracking. No cloud dependencies. |
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions, issues, and feature requests are welcome!
 
@@ -337,7 +337,7 @@ Contributions, issues, and feature requests are welcome!
 
 ---
 
-## 📄 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
@@ -345,8 +345,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 <div align="center">
 
-**Built with 💜 by [Rakul K S](https://github.com/KSRAKUL)**
+**Built by [Rakul K S](https://github.com/KSRAKUL)**
 
-*If this helped you, consider giving it a ⭐ on GitHub!*
+*If this helped you, consider starring it on GitHub.*
 
 </div>
